@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAN ADIME · Consulta Nutricional en Diabetes</title>
+  <meta name="description" content="Aplicación interactiva para gestionar consultas nutricionales basadas en el modelo ADIME enfocado en pacientes con Diabetes Tipo 1, Tipo 2 y Gestacional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     APP SHELL
+     ═══════════════════════════════════════════════ -->
+<div class="app-shell" id="appShell">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">◎</span>
+      <span class="brand-text">PAN · ADIME</span>
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Colapsar menú">✕</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="nav-module-btn active" data-module="valoracion" id="navValoracion">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">Valoración</span>
+        <span class="nav-badge">A-D</span>
+      </button>
+      <button class="nav-module-btn" data-module="diagnostico" id="navDiagnostico">
+        <span class="nav-icon">🔍</span>
+        <span class="nav-label">Diagnóstico</span>
+        <span class="nav-badge">D</span>
+      </button>
+      <button class="nav-module-btn" data-module="intervencion" id="navIntervencion">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Intervención</span>
+        <span class="nav-badge">I</span>
+      </button>
+      <button class="nav-module-btn" data-module="monitoreo" id="navMonitoreo">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Monitoreo y Evaluación</span>
+        <span class="nav-badge">M-E</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Modo Oscuro</span>
+      </button>
+      <div class="sidebar-credit">
+        <small>PAN · eNCPT · ADA 2025</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú">☰</button>
+      <div class="topbar-stepper" id="topbarStepper">
+        <div class="stepper-step active" data-step="valoracion">
+          <span class="step-num">1</span>
+          <span class="step-label">Valoración</span>
+        </div>
+        <div class="stepper-connector"></div>
+        <div class="stepper-step" data-step="diagnostico">
+          <span class="step-num">2</span>
+          <span class="step-label">Diagnóstico</span>
+        </div>
+        <div class="stepper-connector"></div>
+        <div class="stepper-step" data-step="intervencion">
+          <span class="step-num">3</span>
+          <span class="step-label">Intervención</span>
+        </div>
+        <div class="stepper-connector"></div>
+        <div class="stepper-step" data-step="monitoreo">
+          <span class="step-num">4</span>
+          <span class="step-label">M / E</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="printBtn" title="Imprimir reporte">🖨️</button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 1: VALORACIÓN (A – D)
+         ═══════════════════════════════════════════════ -->
+    <section class="module" id="mod-valoracion">
+      <div class="module-header">
+        <div class="module-tag blue">Módulo 1 · Valoración</div>
+        <h1 class="module-title">Evaluación Integral del Paciente</h1>
+        <p class="module-desc">Recopile los datos antropométricos, bioquímicos, clínicos y dietéticos del paciente.</p>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="subtabs" id="valoracionTabs">
+        <button class="subtab active" data-subtab="datos-generales">Datos Generales</button>
+        <button class="subtab" data-subtab="antropometria">Antropometría</button>
+        <button class="subtab" data-subtab="bioquimicos">Bioquímicos y Clínicos</button>
+        <button class="subtab" data-subtab="dieteticos">Dietéticos</button>
+      </div>
+
+      <!-- ── 1.1 Datos Generales ── -->
+      <div class="subtab-content active" id="subtab-datos-generales">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">🧑‍⚕️</span> Datos Generales e Historia Clínica</h2>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="pacNombre">Nombre completo del paciente</label>
+              <input type="text" id="pacNombre" placeholder="Nombre y apellidos" />
+            </div>
+            <div class="form-group">
+              <label for="pacEdad">Edad (años)</label>
+              <input type="number" id="pacEdad" min="1" max="120" placeholder="Ej: 45" />
+            </div>
+            <div class="form-group">
+              <label for="pacSexo">Sexo biológico</label>
+              <select id="pacSexo">
+                <option value="">— Seleccionar —</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pacTipoDM">Tipo de Diabetes</label>
+              <select id="pacTipoDM">
+                <option value="">— Seleccionar —</option>
+                <option value="DM1">Tipo 1</option>
+                <option value="DM2">Tipo 2</option>
+                <option value="DMG">Gestacional</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pacEvolucion">Años de evolución</label>
+              <input type="number" id="pacEvolucion" min="0" max="80" placeholder="Ej: 5" />
+            </div>
+            <div class="form-group span-2">
+              <label for="pacMedicamentos">Medicamentos actuales</label>
+              <textarea id="pacMedicamentos" rows="2" placeholder="Ej: Metformina 850mg c/12h, Insulina Glargina 20 UI/noche"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="pacOcupacion">Ocupación</label>
+              <input type="text" id="pacOcupacion" placeholder="Ej: Oficinista" />
+            </div>
+            <div class="form-group">
+              <label for="pacNSE">Nivel socioeconómico</label>
+              <select id="pacNSE">
+                <option value="">— Seleccionar —</option>
+                <option value="bajo">Bajo</option>
+                <option value="medio-bajo">Medio-bajo</option>
+                <option value="medio">Medio</option>
+                <option value="medio-alto">Medio-alto</option>
+                <option value="alto">Alto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pacActFisica">Nivel de actividad física</label>
+              <select id="pacActFisica">
+                <option value="">— Seleccionar —</option>
+                <option value="sedentario">Sedentario (1.2)</option>
+                <option value="ligero">Ligero (1.375)</option>
+                <option value="moderado">Moderado (1.55)</option>
+                <option value="activo">Activo (1.725)</option>
+                <option value="muy-activo">Muy activo (1.9)</option>
+              </select>
+            </div>
+            <div class="form-group span-2">
+              <label for="pacMotivo">Motivo de consulta</label>
+              <textarea id="pacMotivo" rows="2" placeholder="Ej: Referido por endocrinólogo por descontrol glucémico, HbA1c elevada."></textarea>
+            </div>
+            <div class="form-group span-2">
+              <label for="pacAntecedentes">Antecedentes familiares y personales relevantes</label>
+              <textarea id="pacAntecedentes" rows="2" placeholder="Ej: Madre con DM2, Padre con HTA. Paciente con dislipidemia."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 1.2 Antropometría ── -->
+      <div class="subtab-content" id="subtab-antropometria">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">📏</span> Evaluación de la Composición Corporal</h2>
+          
+          <div class="form-section-title">Mediciones Básicas</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="antPeso">Peso actual (kg)</label>
+              <input type="number" id="antPeso" step="0.1" min="20" max="300" placeholder="Ej: 78.5" />
+            </div>
+            <div class="form-group">
+              <label for="antTalla">Talla (cm)</label>
+              <input type="number" id="antTalla" step="0.1" min="80" max="250" placeholder="Ej: 165" />
+            </div>
+            <div class="form-group">
+              <label for="antIMC">IMC (kg/m²)</label>
+              <input type="text" id="antIMC" readonly class="field-computed" placeholder="Calculado" />
+              <span class="field-badge" id="badgeIMC"></span>
+            </div>
+            <div class="form-group">
+              <label for="antClasIMC">Clasificación</label>
+              <input type="text" id="antClasIMC" readonly class="field-computed" placeholder="Automática" />
+            </div>
+          </div>
+
+          <div class="form-section-title">Circunferencias</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="antCintura">Circunferencia de cintura (cm)</label>
+              <input type="number" id="antCintura" step="0.1" min="40" max="200" placeholder="Ej: 98" />
+              <span class="field-badge" id="badgeCintura"></span>
+            </div>
+            <div class="form-group">
+              <label for="antCadera">Circunferencia de cadera (cm)</label>
+              <input type="number" id="antCadera" step="0.1" min="40" max="200" placeholder="Ej: 104" />
+            </div>
+            <div class="form-group">
+              <label for="antICC">Índice Cintura-Cadera (ICC)</label>
+              <input type="text" id="antICC" readonly class="field-computed" placeholder="Calculado" />
+              <span class="field-badge" id="badgeICC"></span>
+            </div>
+          </div>
+
+          <div class="form-section-title">Pliegues Cutáneos (mm)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="antPlTriceps">Pliegue tricipital</label>
+              <input type="number" id="antPlTriceps" step="0.1" min="0" max="80" placeholder="mm" />
+            </div>
+            <div class="form-group">
+              <label for="antPlBiceps">Pliegue bicipital</label>
+              <input type="number" id="antPlBiceps" step="0.1" min="0" max="80" placeholder="mm" />
+            </div>
+            <div class="form-group">
+              <label for="antPlSubescapular">Pliegue subescapular</label>
+              <input type="number" id="antPlSubescapular" step="0.1" min="0" max="80" placeholder="mm" />
+            </div>
+            <div class="form-group">
+              <label for="antPlSuprailiaco">Pliegue suprailíaco</label>
+              <input type="number" id="antPlSuprailiaco" step="0.1" min="0" max="80" placeholder="mm" />
+            </div>
+          </div>
+
+          <div class="form-section-title">Composición Corporal Estimada (Durnin-Womersley)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="antPorcGrasa">% Grasa Corporal</label>
+              <input type="text" id="antPorcGrasa" readonly class="field-computed" placeholder="Calculado" />
+            </div>
+            <div class="form-group">
+              <label for="antMasaGrasa">Masa Grasa (kg)</label>
+              <input type="text" id="antMasaGrasa" readonly class="field-computed" placeholder="Calculado" />
+            </div>
+            <div class="form-group">
+              <label for="antMLG">Masa Libre de Grasa (kg)</label>
+              <input type="text" id="antMLG" readonly class="field-computed" placeholder="Calculado" />
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnCalcAntro">📐 Calcular Antropometría</button>
+        </div>
+      </div>
+
+      <!-- ── 1.3 Bioquímicos y Clínicos ── -->
+      <div class="subtab-content" id="subtab-bioquimicos">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">🔬</span> Datos Bioquímicos y Clínicos</h2>
+          
+          <div class="form-section-title">Perfil Glucémico</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bioGlucosa">Glucosa en ayunas (mg/dL)</label>
+              <input type="number" id="bioGlucosa" step="1" min="30" max="600" placeholder="Ej: 126" />
+              <span class="field-badge" id="badgeGlucosa"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioHbA1c">HbA1c (%)</label>
+              <input type="number" id="bioHbA1c" step="0.1" min="3" max="18" placeholder="Ej: 7.2" />
+              <span class="field-badge" id="badgeHbA1c"></span>
+            </div>
+          </div>
+
+          <div class="form-section-title">Perfil de Lípidos</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bioColTotal">Colesterol Total (mg/dL)</label>
+              <input type="number" id="bioColTotal" step="1" min="50" max="500" placeholder="Ej: 210" />
+              <span class="field-badge" id="badgeColTotal"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioLDL">LDL (mg/dL)</label>
+              <input type="number" id="bioLDL" step="1" min="10" max="400" placeholder="Ej: 130" />
+              <span class="field-badge" id="badgeLDL"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioHDL">HDL (mg/dL)</label>
+              <input type="number" id="bioHDL" step="1" min="10" max="150" placeholder="Ej: 42" />
+              <span class="field-badge" id="badgeHDL"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioTG">Triglicéridos (mg/dL)</label>
+              <input type="number" id="bioTG" step="1" min="30" max="2000" placeholder="Ej: 185" />
+              <span class="field-badge" id="badgeTG"></span>
+            </div>
+          </div>
+
+          <div class="form-section-title">Función Renal</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bioCreatinina">Creatinina (mg/dL)</label>
+              <input type="number" id="bioCreatinina" step="0.01" min="0.1" max="20" placeholder="Ej: 1.1" />
+            </div>
+            <div class="form-group">
+              <label for="bioTFG">TFG estimada (mL/min/1.73m²)</label>
+              <input type="text" id="bioTFG" readonly class="field-computed" placeholder="CKD-EPI" />
+              <span class="field-badge" id="badgeTFG"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioAlbumina">Albúmina sérica (g/dL)</label>
+              <input type="number" id="bioAlbumina" step="0.1" min="0.5" max="6" placeholder="Ej: 3.8" />
+              <span class="field-badge" id="badgeAlbumina"></span>
+            </div>
+          </div>
+
+          <div class="form-section-title">Signos Vitales</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bioTAS">Presión Arterial Sistólica (mmHg)</label>
+              <input type="number" id="bioTAS" min="60" max="250" placeholder="Ej: 130" />
+              <span class="field-badge" id="badgeTAS"></span>
+            </div>
+            <div class="form-group">
+              <label for="bioTAD">Presión Arterial Diastólica (mmHg)</label>
+              <input type="number" id="bioTAD" min="30" max="180" placeholder="Ej: 85" />
+              <span class="field-badge" id="badgeTAD"></span>
+            </div>
+          </div>
+
+          <div class="form-section-title">Síntomas Clínicos</div>
+          <div class="symptoms-grid" id="symptomsGrid">
+            <label class="symptom-check"><input type="checkbox" value="Poliuria" /> Poliuria</label>
+            <label class="symptom-check"><input type="checkbox" value="Polidipsia" /> Polidipsia</label>
+            <label class="symptom-check"><input type="checkbox" value="Polifagia" /> Polifagia</label>
+            <label class="symptom-check"><input type="checkbox" value="Pérdida de peso involuntaria" /> Pérdida de peso</label>
+            <label class="symptom-check"><input type="checkbox" value="Fatiga crónica" /> Fatiga crónica</label>
+            <label class="symptom-check"><input type="checkbox" value="Visión borrosa" /> Visión borrosa</label>
+            <label class="symptom-check"><input type="checkbox" value="Hormigueo en extremidades" /> Hormigueo extremidades</label>
+            <label class="symptom-check"><input type="checkbox" value="Cicatrización lenta" /> Cicatrización lenta</label>
+            <label class="symptom-check"><input type="checkbox" value="Infecciones recurrentes" /> Infecciones recurrentes</label>
+            <label class="symptom-check"><input type="checkbox" value="Acantosis nigricans" /> Acantosis nigricans</label>
+          </div>
+
+          <button class="btn btn-primary" id="btnCalcBio">🔬 Evaluar Bioquímicos</button>
+        </div>
+      </div>
+
+      <!-- ── 1.4 Dietéticos ── -->
+      <div class="subtab-content" id="subtab-dieteticos">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">🍽️</span> Evaluación Dietética</h2>
+          
+          <div class="form-section-title">Recordatorio de 24 horas</div>
+          <div class="r24h-table-wrapper">
+            <table class="r24h-table" id="r24hTable">
+              <thead>
+                <tr>
+                  <th>Tiempo de Comida</th>
+                  <th>Hora</th>
+                  <th>Alimentos y Bebidas</th>
+                  <th>Cantidad / Porción</th>
+                  <th>Preparación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="meal-label">🌅 Desayuno</td>
+                  <td><input type="time" id="r24h-hora-des" /></td>
+                  <td><textarea rows="2" id="r24h-alim-des" placeholder="Ej: 2 huevos revueltos, 2 tortillas, frijoles, café con leche"></textarea></td>
+                  <td><textarea rows="2" id="r24h-cant-des" placeholder="Ej: 100g, 60g, 1 taza, 240mL"></textarea></td>
+                  <td><input type="text" id="r24h-prep-des" placeholder="Ej: Frito en aceite" /></td>
+                </tr>
+                <tr>
+                  <td class="meal-label">🍎 Colación 1</td>
+                  <td><input type="time" id="r24h-hora-col1" /></td>
+                  <td><textarea rows="2" id="r24h-alim-col1" placeholder="Ej: 1 manzana"></textarea></td>
+                  <td><textarea rows="2" id="r24h-cant-col1" placeholder="Ej: 1 pieza mediana"></textarea></td>
+                  <td><input type="text" id="r24h-prep-col1" placeholder="Ej: Natural" /></td>
+                </tr>
+                <tr>
+                  <td class="meal-label">☀️ Comida</td>
+                  <td><input type="time" id="r24h-hora-com" /></td>
+                  <td><textarea rows="2" id="r24h-alim-com" placeholder="Ej: Pechuga de pollo, arroz blanco, ensalada, agua de jamaica"></textarea></td>
+                  <td><textarea rows="2" id="r24h-cant-com" placeholder="Ej: 120g, 1 taza, 1 plato, 1 vaso"></textarea></td>
+                  <td><input type="text" id="r24h-prep-com" placeholder="Ej: Asado, hervido" /></td>
+                </tr>
+                <tr>
+                  <td class="meal-label">🥜 Colación 2</td>
+                  <td><input type="time" id="r24h-hora-col2" /></td>
+                  <td><textarea rows="2" id="r24h-alim-col2" placeholder="Ej: Yogur natural, nueces"></textarea></td>
+                  <td><textarea rows="2" id="r24h-cant-col2" placeholder="Ej: 200mL, 15g"></textarea></td>
+                  <td><input type="text" id="r24h-prep-col2" placeholder="Ej: Natural" /></td>
+                </tr>
+                <tr>
+                  <td class="meal-label">🌙 Cena</td>
+                  <td><input type="time" id="r24h-hora-cena" /></td>
+                  <td><textarea rows="2" id="r24h-alim-cena" placeholder="Ej: Quesadillas, crema, salsa verde"></textarea></td>
+                  <td><textarea rows="2" id="r24h-cant-cena" placeholder="Ej: 3 pzas, 1 cda, 2 cdas"></textarea></td>
+                  <td><input type="text" id="r24h-prep-cena" placeholder="Ej: En comal" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-section-title" style="margin-top:24px;">Escala de Hambre y Saciedad</div>
+          <p class="form-hint">Evalúe cómo se siente el paciente antes y después de comer, usando una escala del 1 (hambre extrema) al 10 (excesivamente lleno).</p>
+          <div class="hunger-scale-container">
+            <div class="hunger-scale-item">
+              <label for="escalaHambre">Nivel de hambre <strong>antes</strong> de comer</label>
+              <div class="scale-slider-wrapper">
+                <span class="scale-emoji">😵</span>
+                <input type="range" id="escalaHambre" min="1" max="10" value="5" class="scale-slider" />
+                <span class="scale-emoji">😊</span>
+              </div>
+              <div class="scale-labels">
+                <span>1 – Hambre extrema</span>
+                <span class="scale-value" id="valHambre">5</span>
+                <span>10 – Sin hambre</span>
+              </div>
+            </div>
+            <div class="hunger-scale-item">
+              <label for="escalaSaciedad">Nivel de saciedad <strong>después</strong> de comer</label>
+              <div class="scale-slider-wrapper">
+                <span class="scale-emoji">😐</span>
+                <input type="range" id="escalaSaciedad" min="1" max="10" value="5" class="scale-slider" />
+                <span class="scale-emoji">🤢</span>
+              </div>
+              <div class="scale-labels">
+                <span>1 – Aún con hambre</span>
+                <span class="scale-value" id="valSaciedad">5</span>
+                <span>10 – Excesivamente lleno</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 2: DIAGNÓSTICO (D)
+         ═══════════════════════════════════════════════ -->
+    <section class="module" id="mod-diagnostico" style="display:none;">
+      <div class="module-header">
+        <div class="module-tag teal">Módulo 2 · Diagnóstico</div>
+        <h1 class="module-title">Diagnóstico Nutricional — Formato PES</h1>
+        <p class="module-desc">Construya el diagnóstico nutricional utilizando la estructura Problema + Etiología + Signos/Síntomas con terminología eNCPT.</p>
+      </div>
+
+      <div class="pes-builder">
+        <!-- Detector de Anomalías -->
+        <div class="anomalies-panel" id="anomaliesPanel">
+          <h3 class="panel-title">🚨 Hallazgos Detectados en la Valoración</h3>
+          <div class="anomalies-list" id="anomaliesList">
+            <p class="empty-state">Complete el módulo de Valoración para detectar hallazgos automáticamente.</p>
+          </div>
+        </div>
+
+        <div class="pes-form-grid">
+          <!-- P – Problema -->
+          <div class="pes-card pes-p">
+            <div class="pes-card-header">
+              <span class="pes-letter-badge p-bg">P</span>
+              <h3>Problema Nutricio</h3>
+            </div>
+            <p class="pes-hint">Seleccione una etiqueta del eNCPT que describa el problema nutricio (NO el diagnóstico médico).</p>
+            <select id="pesProblema" class="pes-select">
+              <option value="">— Seleccione un problema —</option>
+              <optgroup label="Ingesta">
+                <option value="Ingesta excesiva de energía (NI-1.3)">Ingesta excesiva de energía (NI-1.3)</option>
+                <option value="Ingesta inadecuada de energía (NI-1.2)">Ingesta inadecuada de energía (NI-1.2)</option>
+                <option value="Ingesta excesiva de carbohidratos (NI-5.8.2)">Ingesta excesiva de carbohidratos (NI-5.8.2)</option>
+                <option value="Ingesta inadecuada de carbohidratos (NI-5.8.1)">Ingesta inadecuada de carbohidratos (NI-5.8.1)</option>
+                <option value="Ingesta excesiva de grasas (NI-5.6.2)">Ingesta excesiva de grasas (NI-5.6.2)</option>
+                <option value="Ingesta inadecuada de fibra (NI-5.8.5)">Ingesta inadecuada de fibra (NI-5.8.5)</option>
+                <option value="Ingesta excesiva de azúcares simples (NI-5.8.6)">Ingesta excesiva de azúcares simples (NI-5.8.6)</option>
+                <option value="Ingesta inadecuada de proteínas (NI-5.7.1)">Ingesta inadecuada de proteínas (NI-5.7.1)</option>
+                <option value="Ingesta excesiva de sodio (NI-5.10.2.2)">Ingesta excesiva de sodio (NI-5.10.2.2)</option>
+                <option value="Distribución inadecuada de tipos de CHO (NI-5.8.4)">Distribución inadecuada de tipos de CHO (NI-5.8.4)</option>
+              </optgroup>
+              <optgroup label="Clínico">
+                <option value="Valores de laboratorio alterados relacionados con nutrición (NC-2.2)">Valores de laboratorio alterados r/c nutrición (NC-2.2)</option>
+                <option value="Sobrepeso/Obesidad (NC-3.3)">Sobrepeso/Obesidad (NC-3.3)</option>
+                <option value="Pérdida de peso involuntaria (NC-3.2)">Pérdida de peso involuntaria (NC-3.2)</option>
+                <option value="Alteración de la función gastrointestinal (NC-1.4)">Alteración de la función GI (NC-1.4)</option>
+              </optgroup>
+              <optgroup label="Conducta / Conocimiento">
+                <option value="Conocimiento nutricio deficiente (NB-1.1)">Conocimiento nutricio deficiente (NB-1.1)</option>
+                <option value="Creencias y actitudes no deseadas sobre alimentación (NB-1.2)">Creencias y actitudes no deseadas (NB-1.2)</option>
+                <option value="No adherencia al plan nutricional (NB-1.6)">No adherencia al plan nutricional (NB-1.6)</option>
+                <option value="Patrón alimentario desordenado (NB-1.5)">Patrón alimentario desordenado (NB-1.5)</option>
+                <option value="Falta de auto-monitoreo (NB-1.3)">Falta de auto-monitoreo (NB-1.3)</option>
+                <option value="Acceso limitado a alimentos (NB-3.2)">Acceso limitado a alimentos (NB-3.2)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- E – Etiología -->
+          <div class="pes-card pes-e">
+            <div class="pes-card-header">
+              <span class="pes-letter-badge e-bg">E</span>
+              <h3>Etiología</h3>
+            </div>
+            <p class="pes-hint">Describa la causa raíz accionable por el nutriólogo. <em>Se une al Problema con "relacionado con".</em></p>
+            <textarea id="pesEtiologia" rows="3" placeholder="Ej: Consumo habitual de 3-4 refrescos al día como bebida principal y falta de conocimiento sobre lectura de etiquetas nutrimentales."></textarea>
+            <div class="pes-suggestions" id="etiologySuggestions">
+              <small class="suggestions-label">💡 Sugerencias basadas en los datos:</small>
+              <div class="suggestions-list" id="etiSuggestionsList"></div>
+            </div>
+          </div>
+
+          <!-- S – Signos/Síntomas -->
+          <div class="pes-card pes-s">
+            <div class="pes-card-header">
+              <span class="pes-letter-badge s-bg">S</span>
+              <h3>Signos y Síntomas</h3>
+            </div>
+            <p class="pes-hint">Datos objetivos y cuantificables que evidencian el problema. <em>Se une a la Etiología con "evidenciado por".</em></p>
+            <textarea id="pesSignos" rows="3" placeholder="Ej: HbA1c 8.2%, glucosa en ayuno 142 mg/dL, ingesta estimada de 3,500 kcal/día."></textarea>
+            <div class="auto-signs" id="autoSigns">
+              <small class="suggestions-label">📊 Datos anormales detectados (clic para agregar):</small>
+              <div class="auto-signs-list" id="autoSignsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PES Preview -->
+        <div class="pes-preview" id="pesPreview">
+          <h3>📝 Enunciado PES Completo</h3>
+          <div class="pes-statement" id="pesStatement">
+            <span class="pes-placeholder">Complete los tres componentes (P, E y S) para generar el enunciado diagnóstico…</span>
+          </div>
+          <div class="pes-validation" id="pesValidation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 3: INTERVENCIÓN (I)
+         ═══════════════════════════════════════════════ -->
+    <section class="module" id="mod-intervencion" style="display:none;">
+      <div class="module-header">
+        <div class="module-tag sky">Módulo 3 · Intervención</div>
+        <h1 class="module-title">Plan de Intervención Nutricional</h1>
+        <p class="module-desc">Cálculos energéticos, distribución de macronutrientes, equivalentes SMAE y diseño de menú personalizado.</p>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="subtabs" id="intervencionTabs">
+        <button class="subtab active" data-subtab="gasto-energetico">Gasto Energético</button>
+        <button class="subtab" data-subtab="macros-smae">Macros y SMAE</button>
+        <button class="subtab" data-subtab="menu-designer">Diseño de Menú</button>
+        <button class="subtab" data-subtab="educacion">Educación y Metas</button>
+      </div>
+
+      <!-- ── 3.1 Calculadora de Gasto Energético ── -->
+      <div class="subtab-content active" id="subtab-gasto-energetico">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">🔥</span> Calculadora de Gasto Energético</h2>
+          <p class="form-hint">Los datos del paciente (peso, talla, edad, sexo) se toman automáticamente del módulo de Valoración.</p>
+
+          <div class="patient-summary-bar" id="patientSummaryBar">
+            <span class="ps-item"><strong>Peso:</strong> <span id="psWeight">—</span> kg</span>
+            <span class="ps-item"><strong>Talla:</strong> <span id="psHeight">—</span> cm</span>
+            <span class="ps-item"><strong>Edad:</strong> <span id="psAge">—</span> años</span>
+            <span class="ps-item"><strong>Sexo:</strong> <span id="psSex">—</span></span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="eqSelect">Ecuación</label>
+              <select id="eqSelect">
+                <option value="all">📊 Comparar todas</option>
+                <option value="mifflin">Mifflin-St. Jeor (1990)</option>
+                <option value="harris">Harris-Benedict Revisada (1984)</option>
+                <option value="valencia">Valencia (2006 — México)</option>
+                <option value="oms">OMS/WHO (1985)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="factorAF">Factor de Actividad Física</label>
+              <select id="factorAF">
+                <option value="1.2">Sedentario (1.2)</option>
+                <option value="1.375">Ligero (1.375)</option>
+                <option value="1.55" selected>Moderado (1.55)</option>
+                <option value="1.725">Activo (1.725)</option>
+                <option value="1.9">Muy activo (1.9)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="factorEstres">Factor de Estrés / Patología</label>
+              <select id="factorEstres">
+                <option value="1.0" selected>Sin estrés (1.0)</option>
+                <option value="1.1">Estrés leve (1.1)</option>
+                <option value="1.2">Estrés moderado (1.2)</option>
+                <option value="1.3">Estrés severo (1.3)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnCalcGET">🔥 Calcular Gasto Energético</button>
+
+          <div class="results-panel" id="getResultsPanel" style="display:none;">
+            <h3>Resultados de Gasto Energético</h3>
+            <div class="eq-results-grid" id="eqResultsGrid">
+              <!-- JS rendered -->
+            </div>
+            <div class="get-final" id="getFinal">
+              <!-- JS rendered -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3.2 Distribución de Macronutrientes y SMAE ── -->
+      <div class="subtab-content" id="subtab-macros-smae">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">⚖️</span> Distribución de Macronutrientes</h2>
+
+          <div class="kcal-target-bar">
+            <label for="kcalTarget">Calorías totales del plan (kcal)</label>
+            <input type="number" id="kcalTarget" min="800" max="5000" step="50" placeholder="Ej: 1800" />
+            <button class="btn btn-sm" id="btnUseGET" title="Usar el GET calculado">⚡ Usar GET</button>
+          </div>
+
+          <div class="macros-sliders">
+            <div class="macro-slider-group">
+              <label>Hidratos de Carbono: <strong id="lblCHO">50</strong>%</label>
+              <input type="range" id="sliderCHO" min="40" max="65" value="50" class="macro-slider cho-slider" />
+              <div class="macro-grams"><span id="gramsCHO">0</span> g · <span id="kcalCHO">0</span> kcal</div>
+            </div>
+            <div class="macro-slider-group">
+              <label>Proteínas: <strong id="lblProt">20</strong>%</label>
+              <input type="range" id="sliderProt" min="10" max="35" value="20" class="macro-slider prot-slider" />
+              <div class="macro-grams"><span id="gramsProt">0</span> g · <span id="kcalProt">0</span> kcal</div>
+            </div>
+            <div class="macro-slider-group">
+              <label>Grasas: <strong id="lblFat">30</strong>%</label>
+              <input type="range" id="sliderFat" min="20" max="40" value="30" class="macro-slider fat-slider" />
+              <div class="macro-grams"><span id="gramsFat">0</span> g · <span id="kcalFat">0</span> kcal</div>
+            </div>
+            <div class="macro-total" id="macroTotalBar">
+              <span>Total: <strong id="macroTotalPct">100</strong>%</span>
+              <span class="macro-status" id="macroStatus">✓ Correcto</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnCalcSMAE">🍽️ Calcular Equivalentes SMAE</button>
+
+          <div class="smae-results" id="smaeResults" style="display:none;">
+            <h3>Equivalentes del Sistema Mexicano de Alimentos (SMAE)</h3>
+            <div class="smae-table-wrapper">
+              <table class="smae-table" id="smaeTable">
+                <thead>
+                  <tr>
+                    <th>Grupo Alimentario</th>
+                    <th>Equivalentes</th>
+                    <th>Energía (kcal)</th>
+                    <th>CHO (g)</th>
+                    <th>Proteína (g)</th>
+                    <th>Grasa (g)</th>
+                  </tr>
+                </thead>
+                <tbody id="smaeBody">
+                  <!-- JS rendered -->
+                </tbody>
+                <tfoot>
+                  <tr class="smae-totals">
+                    <td><strong>TOTALES</strong></td>
+                    <td id="smaeTotalEq">—</td>
+                    <td id="smaeTotalKcal">—</td>
+                    <td id="smaeTotalCHO">—</td>
+                    <td id="smaeTotalProt">—</td>
+                    <td id="smaeTotalFat">—</td>
+                  </tr>
+                  <tr class="smae-prescribed">
+                    <td><strong>PRESCRITO</strong></td>
+                    <td>—</td>
+                    <td id="smaePrescKcal">—</td>
+                    <td id="smaePrescCHO">—</td>
+                    <td id="smaePrescProt">—</td>
+                    <td id="smaePrescFat">—</td>
+                  </tr>
+                  <tr class="smae-adequacy">
+                    <td><strong>% ADECUACIÓN</strong></td>
+                    <td>—</td>
+                    <td id="smaeAdecKcal">—</td>
+                    <td id="smaeAdecCHO">—</td>
+                    <td id="smaeAdecProt">—</td>
+                    <td id="smaeAdecFat">—</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3.3 Diseñador de Menús ── -->
+      <div class="subtab-content" id="subtab-menu-designer">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">📝</span> Diseñador de Menú Interactivo</h2>
+          <p class="form-hint">Distribuya los equivalentes calculados por tiempos de comida, luego traduzca a alimentos reales.</p>
+
+          <div class="menu-table-wrapper">
+            <table class="menu-table" id="menuTable">
+              <thead>
+                <tr>
+                  <th>Grupo SMAE</th>
+                  <th>Total Eq.</th>
+                  <th>🌅 Desayuno</th>
+                  <th>🍎 Col. 1</th>
+                  <th>☀️ Comida</th>
+                  <th>🥜 Col. 2</th>
+                  <th>🌙 Cena</th>
+                  <th>Σ Dist.</th>
+                </tr>
+              </thead>
+              <tbody id="menuBody">
+                <!-- JS rendered -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-section-title" style="margin-top:24px;">🍳 Traducción a Alimentos Reales</div>
+          <div class="foods-grid" id="foodsGrid">
+            <div class="food-meal-card">
+              <h4>🌅 Desayuno</h4>
+              <textarea rows="3" id="foodsDes" placeholder="Ej: 1 taza de avena cocida (2 eq cereales) + 1 taza de leche descremada (1 eq leche) + ½ plátano (1 eq fruta)"></textarea>
+            </div>
+            <div class="food-meal-card">
+              <h4>🍎 Colación 1</h4>
+              <textarea rows="3" id="foodsCol1" placeholder="Ej: 1 manzana mediana (1 eq fruta) + 10 almendras (1 eq grasa)"></textarea>
+            </div>
+            <div class="food-meal-card">
+              <h4>☀️ Comida</h4>
+              <textarea rows="3" id="foodsCom" placeholder="Ej: 90g pechuga de pollo (3 eq AOA) + 1 taza arroz (2 eq cereales) + ensalada (2 eq verduras) + 1 cdita aceite (1 eq grasa)"></textarea>
+            </div>
+            <div class="food-meal-card">
+              <h4>🥜 Colación 2</h4>
+              <textarea rows="3" id="foodsCol2" placeholder="Ej: 1 taza de jícama con limón (1 eq verdura) + 30g queso panela (1 eq AOA)"></textarea>
+            </div>
+            <div class="food-meal-card">
+              <h4>🌙 Cena</h4>
+              <textarea rows="3" id="foodsCena" placeholder="Ej: 2 tortillas (2 eq cereales) + ½ taza frijoles (1 eq leguminosas) + 60g queso fresco (2 eq AOA) + verduras salteadas (1 eq verdura)"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3.4 Educación y Alimentación Intuitiva ── -->
+      <div class="subtab-content" id="subtab-educacion">
+        <div class="form-card">
+          <h2 class="card-title"><span class="card-icon">🧠</span> Estrategias de Educación y Alimentación Intuitiva</h2>
+
+          <!-- SMART Goals -->
+          <div class="form-section-title">🎯 Metas SMART Personalizadas</div>
+          <div class="smart-goals" id="smartGoals">
+            <div class="smart-goal-form" id="smartGoalForm">
+              <div class="form-grid">
+                <div class="form-group span-2">
+                  <label for="smartSpecific">S — Específica</label>
+                  <input type="text" id="smartSpecific" placeholder="¿Qué quiero lograr exactamente?" />
+                </div>
+                <div class="form-group">
+                  <label for="smartMeasurable">M — Medible</label>
+                  <input type="text" id="smartMeasurable" placeholder="¿Cómo sabré que lo logré?" />
+                </div>
+                <div class="form-group">
+                  <label for="smartAchievable">A — Alcanzable</label>
+                  <input type="text" id="smartAchievable" placeholder="¿Es realista?" />
+                </div>
+                <div class="form-group">
+                  <label for="smartRelevant">R — Relevante</label>
+                  <input type="text" id="smartRelevant" placeholder="¿Por qué es importante?" />
+                </div>
+                <div class="form-group">
+                  <label for="smartTimeBound">T — Temporal</label>
+                  <input type="text" id="smartTimeBound" placeholder="¿En cuánto tiempo?" />
+                </div>
+              </div>
+              <button class="btn btn-sm btn-primary" id="btnAddGoal">+ Agregar Meta</button>
+            </div>
+            <div class="goals-list" id="goalsList"></div>
+          </div>
+
+          <!-- Alimentación Intuitiva -->
+          <div class="form-section-title" style="margin-top:24px;">🌿 Pautas de Alimentación Intuitiva</div>
+          <div class="intuitive-eating-grid">
+            <div class="ie-card">
+              <span class="ie-num">1</span>
+              <h4>Rechaza la mentalidad de dieta</h4>
+              <p>Abandonar la idea de que hay alimentos "buenos" y "malos". El paciente diabético puede comer de todo con control de porciones y conteo de CHO.</p>
+            </div>
+            <div class="ie-card">
+              <span class="ie-num">2</span>
+              <h4>Honra tu hambre</h4>
+              <p>Mantener el cuerpo alimentado con energía adecuada. El hambre excesiva puede provocar atracones e hiperglucemias reactivas.</p>
+            </div>
+            <div class="ie-card">
+              <span class="ie-num">3</span>
+              <h4>Haz las paces con la comida</h4>
+              <p>No demonizar los carbohidratos: aprender a elegirlos con inteligencia (índice glucémico, fibra, porción).</p>
+            </div>
+            <div class="ie-card">
+              <span class="ie-num">4</span>
+              <h4>Siente tu saciedad</h4>
+              <p>Usar la escala de hambre-saciedad para detenerse cuando hay satisfacción, no cuando hay dolor abdominal.</p>
+            </div>
+            <div class="ie-card">
+              <span class="ie-num">5</span>
+              <h4>Come sin culpa</h4>
+              <p>Un episodio de "exceso" no define la adherencia. La culpa genera restricción → atracón → descontrol glucémico.</p>
+            </div>
+            <div class="ie-card">
+              <span class="ie-num">6</span>
+              <h4>Respeta tu cuerpo</h4>
+              <p>Aceptar que el manejo de la diabetes es un maratón, no una carrera corta. La constancia supera a la perfección.</p>
+            </div>
+          </div>
+
+          <!-- Educación en Diabetes -->
+          <div class="form-section-title" style="margin-top:24px;">📚 Educación en Diabetes</div>
+          <div class="diabetes-education-grid">
+            <div class="edu-card">
+              <h4>🔢 Conteo de Carbohidratos</h4>
+              <p>Cada equivalente de cereales = 15g CHO. Aprender a sumar los gramos de CHO por tiempo de comida para mantener la distribución prescrita.</p>
+              <div class="edu-tip">Meta ADA: 45-60g CHO por comida principal</div>
+            </div>
+            <div class="edu-card">
+              <h4>⚠️ Prevención de Hipoglucemias</h4>
+              <p>Siempre tener a la mano 15g de glucosa de rápida absorción (3 tabletas de glucosa, ½ vaso de jugo). Regla 15-15: 15g CHO → esperar 15 min → volver a medir.</p>
+              <div class="edu-tip">Hipoglucemia: glucosa &lt; 70 mg/dL</div>
+            </div>
+            <div class="edu-card">
+              <h4>🏃 Actividad Física y Glucemia</h4>
+              <p>El ejercicio aumenta la sensibilidad a la insulina. Medir glucosa antes y después. Si &lt;100 mg/dL antes de ejercicio: ingerir 15-30g CHO.</p>
+              <div class="edu-tip">Meta: 150 min/semana de actividad moderada (ADA 2025)</div>
+            </div>
+          </div>
+
+          <!-- Recomendaciones socioeconómicas -->
+          <div class="form-section-title" style="margin-top:24px;">💡 Recomendaciones Adaptadas al Contexto</div>
+          <div class="context-recommendations" id="contextRecommendations">
+            <p class="empty-state">Las recomendaciones se generarán automáticamente según el nivel socioeconómico y contexto del paciente registrado en Valoración.</p>
+          </div>
+
+          <!-- Referir a otro especialista -->
+          <div class="form-section-title" style="margin-top:24px;">🤝 Referencia a Otros Especialistas</div>
+          <div class="referral-grid" id="referralGrid">
+            <button class="referral-btn" data-ref="Psicología">
+              <span class="ref-icon">🧠</span>
+              <span class="ref-name">Psicología</span>
+              <span class="ref-reason">Fatiga por diabetes, trastornos alimentarios, ansiedad</span>
+            </button>
+            <button class="referral-btn" data-ref="Endocrinología">
+              <span class="ref-icon">⚕️</span>
+              <span class="ref-name">Endocrinología</span>
+              <span class="ref-reason">Ajuste de insulina/fármacos, complicaciones hormonales</span>
+            </button>
+            <button class="referral-btn" data-ref="Nefrología">
+              <span class="ref-icon">🫘</span>
+              <span class="ref-name">Nefrología</span>
+              <span class="ref-reason">TFG &lt;60, proteinuria, nefropatía</span>
+            </button>
+            <button class="referral-btn" data-ref="Oftalmología">
+              <span class="ref-icon">👁️</span>
+              <span class="ref-name">Oftalmología</span>
+              <span class="ref-reason">Retinopatía, visión borrosa, fondo de ojo</span>
+            </button>
+            <button class="referral-btn" data-ref="Podología">
+              <span class="ref-icon">🦶</span>
+              <span class="ref-name">Podología</span>
+              <span class="ref-reason">Pie diabético, neuropatía periférica</span>
+            </button>
+            <button class="referral-btn" data-ref="Educador en Diabetes">
+              <span class="ref-icon">📖</span>
+              <span class="ref-name">Educador en Diabetes</span>
+              <span class="ref-reason">Auto-monitoreo, uso de glucómetro, aplicación de insulina</span>
+            </button>
+          </div>
+          <div class="referrals-active" id="referralsActive"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 4: MONITOREO Y EVALUACIÓN (M – E)
+         ═══════════════════════════════════════════════ -->
+    <section class="module" id="mod-monitoreo" style="display:none;">
+      <div class="module-header">
+        <div class="module-tag emerald">Módulo 4 · Monitoreo y Evaluación</div>
+        <h1 class="module-title">Retroalimentación y Evaluación de la Consulta</h1>
+        <p class="module-desc">El sistema evalúa la coherencia clínica de su trabajo y genera alertas con justificación científica.</p>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btnEvaluar">🔍 Evaluar Consulta Completa</button>
+
+      <!-- Feedback Panel -->
+      <div class="feedback-panel" id="feedbackPanel" style="display:none;">
+        <div class="feedback-score-card" id="feedbackScore">
+          <div class="score-circle" id="scoreCircle">
+            <span class="score-num" id="scoreNum">—</span>
+            <span class="score-label">/ 100</span>
+          </div>
+          <div class="score-text" id="scoreText">Pendiente de evaluación</div>
+        </div>
+
+        <div class="feedback-sections" id="feedbackSections">
+          <!-- JS rendered alerts -->
+        </div>
+      </div>
+
+      <!-- Monitoring Indicators -->
+      <div class="monitoring-panel" id="monitoringPanel" style="display:none;">
+        <h3>📊 Indicadores de Monitoreo (Basados en los S/S del PES)</h3>
+        <p class="form-hint">Estos son los indicadores que deberá medir en la próxima consulta para evaluar el progreso.</p>
+        <div class="monitoring-indicators" id="monitoringIndicators">
+          <!-- JS rendered -->
+        </div>
+        <div class="next-appointment">
+          <label for="nextAppt">📅 Fecha de próxima cita</label>
+          <input type="date" id="nextAppt" />
+        </div>
+      </div>
+
+      <!-- Print Summary -->
+      <div class="print-summary" id="printSummary">
+        <h3>📋 Resumen de la Consulta</h3>
+        <div class="summary-content" id="summaryContent">
+          <p class="empty-state">El resumen se generará después de la evaluación.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Alert Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display:none;">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon" id="modalIcon">⚠️</div>
+    <h3 class="modal-title" id="modalTitle">Alerta</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <button class="btn btn-primary modal-ok" id="modalOk">Entendido</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
